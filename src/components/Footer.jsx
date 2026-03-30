@@ -38,13 +38,7 @@ export default function Footer() {
               ['/blog', 'Blog'],
               ['/about', 'About'],
             ].map(([to, label]) => (
-              <Link
-                key={to}
-                to={to}
-                style={{ display: 'block', fontSize: '14px', color: 'var(--muted2)', textDecoration: 'none', marginBottom: '0.5rem', transition: 'color 0.2s' }}
-                onMouseEnter={(e) => (e.target.style.color = 'var(--accent)')}
-                onMouseLeave={(e) => (e.target.style.color = 'var(--muted2)')}
-              >
+              <Link key={to} to={to} className="footer-link">
                 {label}
               </Link>
             ))}
@@ -55,13 +49,7 @@ export default function Footer() {
               Topics
             </p>
             {['Technology', 'Travel', 'Finance', 'Lifestyle', 'Design', 'Growth'].map((topic) => (
-              <Link
-                key={topic}
-                to={`/blog?cat=${topic}`}
-                style={{ display: 'block', fontSize: '14px', color: 'var(--muted2)', textDecoration: 'none', marginBottom: '0.5rem', transition: 'color 0.2s' }}
-                onMouseEnter={(e) => (e.target.style.color = 'var(--accent)')}
-                onMouseLeave={(e) => (e.target.style.color = 'var(--muted2)')}
-              >
+              <Link key={topic} to={`/blog?cat=${topic}`} className="footer-link">
                 {topic}
               </Link>
             ))}
@@ -77,13 +65,7 @@ export default function Footer() {
               ['/blog?q=Digital%20Wellness', 'Digital wellness'],
               ['/about#subscribe', 'Newsletter'],
             ].map(([href, label]) => (
-              <Link
-                key={href}
-                to={href}
-                style={{ display: 'block', fontSize: '14px', color: 'var(--muted2)', textDecoration: 'none', marginBottom: '0.5rem', transition: 'color 0.2s' }}
-                onMouseEnter={(e) => (e.target.style.color = 'var(--accent)')}
-                onMouseLeave={(e) => (e.target.style.color = 'var(--muted2)')}
-              >
+              <Link key={href} to={href} className="footer-link">
                 {label}
               </Link>
             ))}

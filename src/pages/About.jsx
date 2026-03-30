@@ -52,20 +52,8 @@ export default function About() {
               alignItems: 'center',
             }}
           >
-            <div style={{ position: 'relative' }}>
-              <div
-                style={{
-                  width: '220px',
-                  height: '220px',
-                  borderRadius: '30px',
-                  padding: '5px',
-                  background: 'linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3))',
-                  boxShadow: '0 20px 60px rgba(0,245,160,0.2)',
-                  animation: 'fadeUp 0.6s var(--ease) both',
-                  position: 'relative',
-                  zIndex: 1,
-                }}
-              >
+            <div className="about-portrait-stack reveal-scale">
+              <div className="about-portrait-frame premium-surface">
                 <img
                   src={author.image}
                   alt={author.name}
@@ -78,30 +66,11 @@ export default function About() {
                   }}
                 />
               </div>
-              <div
-                style={{
-                  position: 'absolute',
-                  inset: '-14px',
-                  borderRadius: '36px',
-                  border: '1px solid rgba(0,245,160,0.2)',
-                  transform: 'rotate(-4deg)',
-                  opacity: 0.85,
-                }}
-              />
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: 10,
-                  right: -6,
-                  zIndex: 2,
-                  width: '18px',
-                  height: '18px',
-                  borderRadius: '50%',
-                  background: 'var(--accent)',
-                  boxShadow: '0 0 16px var(--accent)',
-                  border: '2px solid var(--bg)',
-                }}
-              />
+              <div className="about-portrait-outline" />
+              <div className="about-portrait-chip glass premium-surface">
+                <span className="about-portrait-chip-label">Now writing</span>
+                <span className="about-portrait-chip-value">SEO systems, trend analysis, and practical digital growth.</span>
+              </div>
             </div>
 
             <div
@@ -196,7 +165,7 @@ export default function About() {
             }}
           >
             {statCards.map((card) => (
-              <div key={card.label} className="glass reveal" style={{ padding: '1.5rem', borderRadius: '18px' }}>
+              <div key={card.label} className="glass premium-surface reveal" style={{ padding: '1.5rem', borderRadius: '18px' }}>
                 <div
                   style={{
                     fontFamily: 'var(--font-display)',
@@ -224,7 +193,7 @@ export default function About() {
           </div>
           <div style={{ position: 'relative', paddingLeft: '2rem', borderLeft: '1px solid var(--border)' }}>
             {timeline.map((item, index) => (
-              <div key={item.year} className="reveal" style={{ marginBottom: '2rem', position: 'relative', animationDelay: `${index * 0.1}s` }}>
+              <div key={item.year} className="reveal" style={{ marginBottom: '2rem', position: 'relative', transitionDelay: `${index * 0.1}s` }}>
                 <div
                   style={{
                     position: 'absolute',
@@ -246,7 +215,7 @@ export default function About() {
 
         <section id="subscribe" style={{ padding: '4rem 2rem 6rem', maxWidth: '680px', margin: '0 auto', textAlign: 'center' }}>
           <div
-            className="glass reveal"
+            className="glass premium-surface reveal"
             style={{
               padding: '3rem 2rem',
               borderRadius: '28px',

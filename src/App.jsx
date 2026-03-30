@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import StarfieldBackground from './components/StarfieldBackground';
 import Home from './pages/Home';
 import Blog from './pages/Blog';
 import About from './pages/About';
@@ -195,6 +196,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <StarfieldBackground />
       <NotifBanner notif={notif} onClose={() => setNotif(null)} />
       <Navbar onNotifClick={handleNotifClick} notifCount={notifCount} />
 

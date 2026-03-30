@@ -50,117 +50,158 @@ export default function Home() {
 
   const featured = posts.filter((post) => post.featured);
   const rest = posts.filter((post) => !post.featured);
+  const leadStory = featured[0] || posts[0];
+  const heroSignals = posts.slice(0, 3);
+  const heroMetrics = [
+    { value: `${posts.length}+`, label: 'Published' },
+    { value: '12K', label: 'Readers monthly' },
+    { value: '6', label: 'Coverage lanes' },
+  ];
 
   return (
     <main style={{ position: 'relative', zIndex: 2 }}>
       <section
+        className="hero-section"
         style={{
           minHeight: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          textAlign: 'center',
           padding: '8rem 2rem 4rem',
         }}
       >
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            background: 'rgba(0,245,160,0.08)',
-            border: '1px solid rgba(0,245,160,0.2)',
-            borderRadius: '50px',
-            padding: '6px 16px',
-            marginBottom: '2rem',
-            animation: 'fadeIn 0.5s ease both',
-          }}
-        >
-          <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--accent)', boxShadow: '0 0 12px rgba(0,245,160,0.45)' }} />
-          <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--accent)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-            Tracking the ideas shaping 2026
-          </span>
-        </div>
+        <div className="hero-shell">
+          <div className="hero-copy">
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                background: 'rgba(0,245,160,0.08)',
+                border: '1px solid rgba(0,245,160,0.2)',
+                borderRadius: '50px',
+                padding: '6px 16px',
+                marginBottom: '2rem',
+                animation: 'fadeIn 0.5s ease both',
+              }}
+            >
+              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--accent)', boxShadow: '0 0 12px rgba(0,245,160,0.45)' }} />
+              <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--accent)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                Tracking the ideas shaping 2026
+              </span>
+            </div>
 
-        <h1
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(4rem,12vw,10rem)',
-            lineHeight: 0.95,
-            letterSpacing: '0.03em',
-            marginBottom: '1.5rem',
-          }}
-        >
-          <div>
-            {['FOLLOW', 'WHAT'].map((word, index) => (
-              <AnimatedWord key={word} word={word} delay={index * 0.1} />
-            ))}
+            <h1
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(4rem,12vw,10rem)',
+                lineHeight: 0.95,
+                letterSpacing: '0.03em',
+                marginBottom: '1.5rem',
+              }}
+            >
+              <div>
+                {['FOLLOW', 'WHAT'].map((word, index) => (
+                  <AnimatedWord key={word} word={word} delay={index * 0.1} />
+                ))}
+              </div>
+              <div
+                style={{
+                  background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
+                {['MATTERS'].map((word, index) => (
+                  <AnimatedWord key={word} word={word} delay={0.25 + index * 0.1} />
+                ))}
+              </div>
+            </h1>
+
+            <p
+              style={{
+                maxWidth: '620px',
+                fontSize: 'clamp(1rem,2.5vw,1.15rem)',
+                color: 'var(--muted2)',
+                lineHeight: 1.75,
+                marginBottom: '2.2rem',
+                animation: 'fadeUp 0.7s 0.4s var(--ease) both',
+              }}
+            >
+              TrendPulse covers technology, finance, design, growth, travel, and digital culture with practical writing for readers
+              who want signal over noise.
+            </p>
+
+            <div className="hero-actions" style={{ animation: 'fadeUp 0.7s 0.5s var(--ease) both' }}>
+              <Link to="/blog" style={{ textDecoration: 'none' }}>
+                <button className="btn btn-primary">Explore stories</button>
+              </Link>
+              <Link to="/about" style={{ textDecoration: 'none' }}>
+                <button className="btn btn-ghost">Meet the author</button>
+              </Link>
+            </div>
+
+            <div className="hero-trust-row">
+              {heroMetrics.map((metric, index) => (
+                <div
+                  key={metric.label}
+                  className="glass premium-surface reveal-scale hero-metric"
+                  style={{
+                    transitionDelay: `${index * 0.08}s`,
+                  }}
+                >
+                  <span className="hero-metric-value">{metric.value}</span>
+                  <span className="hero-metric-label">{metric.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="hero-scroll-cue reveal" style={{ transitionDelay: '0.18s' }}>
+              <span>Daily editorial radar</span>
+              <span className="hero-scroll-line" />
+            </div>
           </div>
-          <div
-            style={{
-              background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
-          >
-            {['MATTERS'].map((word, index) => (
-              <AnimatedWord key={word} word={word} delay={0.25 + index * 0.1} />
-            ))}
+
+          <div className="hero-aside reveal-scale" style={{ transitionDelay: '0.16s' }}>
+            <div className="hero-panel glass premium-surface">
+              <div className="hero-panel-kicker">
+                <span className="hero-panel-dot" />
+                <span>Editorial Radar</span>
+              </div>
+              <div style={{ marginTop: '1rem', color: 'var(--muted)', fontSize: '11px', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
+                Lead story
+              </div>
+              <h2 className="hero-panel-title">{leadStory.title}</h2>
+              <p className="hero-panel-copy">{leadStory.excerpt}</p>
+              <div className="hero-chip-row">
+                {leadStory.tags.slice(0, 3).map((tag) => (
+                  <span key={tag} className="hero-mini-chip">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div className="hero-signal-list">
+                {heroSignals.map((item) => (
+                  <div key={item.slug} className="hero-signal-item">
+                    <span className="hero-signal-dot" />
+                    <div>
+                      <strong style={{ color: 'var(--text)' }}>{item.category}</strong>
+                      <span style={{ color: 'var(--muted)' }}> | {item.readTime}</span>
+                      <div>{item.title}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Link to={`/blog/${leadStory.slug}`} className="hero-panel-link">
+                Read the lead story <span aria-hidden="true">-&gt;</span>
+              </Link>
+            </div>
+
+            <div className="hero-floating-note glass premium-surface">
+              <span className="hero-floating-label">Signal mix</span>
+              <span className="hero-floating-value">Search, AI, finance, creator growth</span>
+              <div className="hero-floating-copy">
+                Fast summaries, sharp opinions, and practical breakdowns built for readers who want quality without fluff.
+              </div>
+            </div>
           </div>
-        </h1>
-
-        <p
-          style={{
-            maxWidth: '620px',
-            fontSize: 'clamp(1rem,2.5vw,1.15rem)',
-            color: 'var(--muted2)',
-            lineHeight: 1.75,
-            marginBottom: '2.5rem',
-            animation: 'fadeUp 0.7s 0.4s var(--ease) both',
-          }}
-        >
-          TrendPulse covers technology, finance, design, growth, travel, and digital culture with practical writing for readers
-          who want signal over noise.
-        </p>
-
-        <div
-          style={{
-            display: 'flex',
-            gap: '1rem',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            animation: 'fadeUp 0.7s 0.5s var(--ease) both',
-          }}
-        >
-          <Link to="/blog" style={{ textDecoration: 'none' }}>
-            <button className="btn btn-primary">Explore stories</button>
-          </Link>
-          <Link to="/about" style={{ textDecoration: 'none' }}>
-            <button className="btn btn-ghost">Meet the author</button>
-          </Link>
-        </div>
-
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '2rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '6px',
-            animation: 'fadeIn 1s 1s ease both',
-          }}
-        >
-          <span style={{ fontSize: '11px', color: 'var(--muted)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>Scroll</span>
-          <div
-            style={{
-              width: '1px',
-              height: '40px',
-              background: 'linear-gradient(to bottom, var(--accent), transparent)',
-              opacity: 0.7,
-            }}
-          />
         </div>
       </section>
 
@@ -203,7 +244,7 @@ export default function Home() {
           {trendingTopics.map((topic) => (
             <Link key={topic} to={`/blog?q=${encodeURIComponent(topic)}`} style={{ textDecoration: 'none' }}>
               <span
-                className="reveal glass topic-chip"
+                className="reveal glass premium-surface topic-chip"
                 style={{
                   display: 'inline-block',
                   padding: '8px 18px',
@@ -244,7 +285,7 @@ export default function Home() {
 
       <section id="subscribe" style={{ padding: '5rem 2rem', borderTop: '1px solid var(--border)' }}>
         <div
-          className="reveal glass"
+          className="reveal glass premium-surface"
           style={{
             maxWidth: '680px',
             margin: '0 auto',

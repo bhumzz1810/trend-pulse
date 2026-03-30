@@ -37,6 +37,7 @@ export default function Navbar({ onNotifClick, notifCount }) {
     >
       <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}>
         <span
+          className="nav-brand-mark"
           style={{
             width: 32,
             height: 32,
@@ -68,6 +69,7 @@ export default function Navbar({ onNotifClick, notifCount }) {
         {links.map((link) => (
           <Link key={link.to} to={link.to} style={{ textDecoration: 'none' }}>
             <span
+              className="nav-link-pill"
               style={{
                 padding: '6px 16px',
                 borderRadius: '50px',
@@ -77,7 +79,6 @@ export default function Navbar({ onNotifClick, notifCount }) {
                 background: pathname === link.to ? 'rgba(0,245,160,0.08)' : 'transparent',
                 border: pathname === link.to ? '1px solid rgba(0,245,160,0.2)' : '1px solid transparent',
                 display: 'block',
-                transition: 'color 0.2s, background-color 0.2s, border-color 0.2s',
               }}
             >
               {link.label}
@@ -86,6 +87,7 @@ export default function Navbar({ onNotifClick, notifCount }) {
         ))}
 
         <button
+          className="nav-icon-btn"
           onClick={onNotifClick}
           aria-label="Open trend alerts"
           style={{
@@ -99,7 +101,6 @@ export default function Navbar({ onNotifClick, notifCount }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            transition: 'background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s',
             color: 'var(--muted2)',
             fontSize: '16px',
           }}
