@@ -3,10 +3,24 @@ import { useEffect } from 'react';
 export function useScrollReveal() {
   useEffect(() => {
     const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const elements = document.querySelectorAll('.reveal, .reveal-left, .reveal-scale');
+    const selector = '.reveal, .reveal-left, .reveal-scale';
+    const revealElement = (element) => element.classList.add('visible');
+    const observeTree = (observer, node) => {
+      if (!(node instanceof Element)) return;
+
+      if (node.matches(selector) && !node.classList.contains('visible')) {
+        observer.observe(node);
+      }
+
+      node.querySelectorAll(selector).forEach((element) => {
+        if (!element.classList.contains('visible')) {
+          observer.observe(element);
+        }
+      });
+    };
 
     if (motionReduced || !('IntersectionObserver' in window)) {
-      elements.forEach((element) => element.classList.add('visible'));
+      document.querySelectorAll(selector).forEach(revealElement);
       return undefined;
     }
 
@@ -14,15 +28,33 @@ export function useScrollReveal() {
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('visible');
+          revealElement(entry.target);
           observer.unobserve(entry.target);
         });
       },
       { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
 
-    elements.forEach((element) => observer.observe(element));
+    document.querySelectorAll(selector).forEach((element) => {
+      if (!element.classList.contains('visible')) {
+        observer.observe(element);
+      }
+    });
 
-    return () => observer.disconnect();
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => observeTree(observer, node));
+      });
+    });
+
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => {
+      mutationObserver.disconnect();
+      observer.disconnect();
+    };
   }, []);
 }

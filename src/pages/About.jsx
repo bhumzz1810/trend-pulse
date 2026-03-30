@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import Footer from '../components/Footer';
+import NewsletterForm from '../components/NewsletterForm';
 import { getAboutMeta } from '../data/site';
 import { applySeo } from '../lib/seo';
 
@@ -237,25 +238,7 @@ export default function About() {
             <p style={{ color: 'var(--muted2)', marginBottom: '2rem', fontSize: '14px', lineHeight: 1.7 }}>
               Weekly insights on emerging trends, digital culture, and practical ideas you can use right away.
             </p>
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <input
-                type="email"
-                placeholder="your@email.com"
-                style={{
-                  flex: 1,
-                  minWidth: '200px',
-                  padding: '12px 20px',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid var(--border2)',
-                  borderRadius: '50px',
-                  color: 'var(--text)',
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '14px',
-                  outline: 'none',
-                }}
-              />
-              <button className="btn btn-primary">Subscribe</button>
-            </div>
+            <NewsletterForm source="about-newsletter" layout="centered" />
           </div>
         </section>
       </main>

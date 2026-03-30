@@ -65,15 +65,19 @@ function NotifBanner({ notif, onClose }) {
 }
 
 function Ticker({ items }) {
-  const labels = items.slice(0, 6).map((item) => `${(item.topic || 'Trend').toUpperCase()} - ${item.title}`);
+  const labels = items.slice(0, 8).map((item) => `${(item.topic || 'Trend').toUpperCase()} - ${item.title}`);
 
   return (
     <div className="ticker-wrap" style={{ position: 'relative', zIndex: 2 }}>
-      <div className="ticker-inner">
-        {labels.map((label, index) => (
-          <span key={`${label}-${index}`}>
-            <span className="dot">*</span> {label}
-          </span>
+      <div className="ticker-track">
+        {[0, 1].map((groupIndex) => (
+          <div key={groupIndex} className="ticker-inner" aria-hidden={groupIndex === 1}>
+            {labels.map((label, index) => (
+              <span key={`${groupIndex}-${label}-${index}`}>
+                <span className="dot">*</span> {label}
+              </span>
+            ))}
+          </div>
         ))}
       </div>
     </div>

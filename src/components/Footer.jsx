@@ -19,11 +19,13 @@ export default function Footer() {
             gap: '2.5rem',
             marginBottom: '2.5rem',
           }}
-        >
+          >
           <div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>
-              TRENDPULSE
-            </div>
+            <img
+              src="/tp-logo-brand.png"
+              alt="TrendPulse"
+              style={{ width: 'min(240px, 100%)', height: 'auto', display: 'block', marginBottom: '1rem' }}
+            />
             <p style={{ fontSize: '13px', color: 'var(--muted)', lineHeight: 1.7 }}>
               Trend-driven stories for curious minds across technology, finance, lifestyle, design, and growth.
             </p>

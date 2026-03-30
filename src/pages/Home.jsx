@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import PostCard from '../components/PostCard';
+import NewsletterForm from '../components/NewsletterForm';
 import { posts, trendingTopics } from '../data/posts';
 import { getHomeMeta } from '../data/site';
 import { applySeo } from '../lib/seo';
@@ -304,25 +305,7 @@ export default function Home() {
           <p style={{ fontSize: '15px', color: 'var(--muted2)', marginBottom: '2rem', lineHeight: 1.7 }}>
             Get the sharpest TrendPulse stories delivered straight to your inbox. No spam, just strong ideas.
           </p>
-          <div style={{ display: 'flex', gap: '0.75rem', maxWidth: '420px', margin: '0 auto', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <input
-              type="email"
-              placeholder="your@email.com"
-              style={{
-                flex: 1,
-                minWidth: '200px',
-                padding: '12px 20px',
-                background: 'rgba(255,255,255,0.06)',
-                border: '1px solid var(--border2)',
-                borderRadius: '50px',
-                color: 'var(--text)',
-                fontFamily: 'var(--font-body)',
-                fontSize: '14px',
-                outline: 'none',
-              }}
-            />
-            <button className="btn btn-primary">Subscribe</button>
-          </div>
+          <NewsletterForm source="home-newsletter" layout="centered" />
           <p style={{ fontSize: '11px', color: 'var(--muted)', marginTop: '1rem' }}>Joined by 12,000+ curious readers</p>
         </div>
       </section>

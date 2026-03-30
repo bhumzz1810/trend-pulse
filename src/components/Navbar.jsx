@@ -36,23 +36,12 @@ export default function Navbar({ onNotifClick, notifCount }) {
       }}
     >
       <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}>
-        <span
+        <img
           className="nav-brand-mark"
-          style={{
-            width: 32,
-            height: 32,
-            borderRadius: '8px',
-            background: 'linear-gradient(135deg, #00f5a0, #0066ff)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '14px',
-            fontWeight: 700,
-            color: '#050510',
-          }}
-        >
-          T
-        </span>
+          src="/tp-logo-mark.png"
+          alt="TrendPulse logo"
+          style={{ width: 38, height: 38, objectFit: 'contain', display: 'block' }}
+        />
         <span
           style={{
             fontFamily: 'var(--font-display)',

@@ -1,9 +1,11 @@
 export const SITE_URL = 'https://www.trendpulse.page';
 export const SITE_NAME = 'TrendPulse';
 export const SITE_TAGLINE = 'Technology, Finance, Design, Growth and Digital Culture';
+export const SITE_LOGO = `${SITE_URL}/tp-logo-brand.png`;
+export const SITE_ICON = `${SITE_URL}/android-chrome-512x512.png`;
 export const SITE_DESCRIPTION =
   'TrendPulse is a modern blog covering technology, finance, design, growth, travel, and digital life with clear, practical stories for curious readers.';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+export const DEFAULT_OG_IMAGE = SITE_LOGO;
 
 export const AUTHOR = {
   name: 'Bhumil Parate',
@@ -30,6 +32,16 @@ function toAbsoluteUrl(pathname = '/') {
 function websiteGraph() {
   return [
     {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      logo: {
+        '@type': 'ImageObject',
+        url: SITE_LOGO,
+      },
+    },
+    {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
@@ -51,9 +63,7 @@ function websiteGraph() {
       name: SITE_NAME,
       description: 'Deep dives, practical guides, and trend analysis across technology, finance, design, and modern digital life.',
       publisher: {
-        '@type': 'Person',
-        name: AUTHOR.name,
-        url: AUTHOR.url,
+        '@id': `${SITE_URL}/#organization`,
       },
     },
     {
@@ -196,7 +206,7 @@ export function getPostMeta(post) {
           url: SITE_URL,
           logo: {
             '@type': 'ImageObject',
-            url: `${SITE_URL}/favicon.svg`,
+            url: SITE_LOGO,
           },
         },
         mainEntityOfPage: postUrl,
